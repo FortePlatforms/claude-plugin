@@ -62,6 +62,17 @@ quote (returns totals + estimated `nextRenewalAt`); like create, it's on both su
   if `PAST_DUE`, charges the new card immediately to recover).
 - **Change price**: `PUT .../subscriptions/{id}/items` with the **full** `lineItems` list → staged,
   effective next renewal (current period frozen).
+- **Discounted first period** (no coupon setting; line items can't be negative): default to
+  `createCheckout` with the discounted period as a one-time line and the full-price subscription
+  `startTime`d at that period's end (see `checkout.md`, Future start). One call, works client-side.
+  **Alternative** when the sub must be `ACTIVE` from the first charge: `createSubscription` with the
+  discounted price, e.g. "Pro plan (first month 50% off)" at `2450`, then
+  from the backend, right after create returns, `forte.projects.putUserSubscriptionItems({ projectId,
+  userId, subscriptionId, putSubscriptionItemsRequest: { lineItems: [/* full price */] } })`. The
+  on-session first charge bills the discount; the staged full price starts at the first renewal. Skipping
+  the `PUT` = discount forever. Items route is server-side only. Several discounted periods: `PUT` after
+  the last discounted period's `PAYMENT_COMPLETED` (`SUBSCRIPTION_CHARGE_IN_PROGRESS` 400 → retry
+  shortly). Future-dated sub: its first charge bills the staged price, so `PUT` after that first charge.
 - **Cancel at period end**: `PATCH` `{ cancelAtPeriodEnd: true }`; before a future `startTime`, it cancels on
   that date without charging. **Cancel now**: `DELETE` (no refund of the current period). Acting on a
   `CANCELLED` sub → 400.

@@ -76,6 +76,16 @@ A subscription with `startTime` isn't on today's charge. The customer enters a c
 - With nothing due today (every subscription future-dated, no one-time lines), `payment` is `null`. With `paymentMethodId`, `stripeClientSecret` is `null` and nothing needs confirming. Without it, confirm `stripeClientSecret` with `stripe.confirmSetup`, not `confirmPayment`.
 - Cancel before the start with `DELETE`, or `PATCH { cancelAtPeriodEnd: true }` to cancel on `startTime` without charging.
 - Free trial: set `startTime` to the trial's end, with nothing else on the checkout. There's no trial setting and no trigger when it starts, so grant trial access yourself when `createCheckout` returns (saved card) or `confirmSetup` succeeds (new card), not on `PAYMENT_COMPLETED`, which first fires when the trial ends.
+- Discounted first period (no coupon setting; no negative lines): a one-time line at the discounted
+  price (e.g. "Pro plan, first month (50% off)" at `2450`) plus the full-price subscription with
+  `startTime` = end of the discounted period (e.g. now + 1 month via `setUTCMonth`). Customer pays the
+  discount today, full price on `startTime` and every interval after. Future-dated rules apply: the sub
+  is `INCOMPLETE` until `startTime` and isn't in today's `PAYMENT_COMPLETED` `subscriptionIds`, so
+  record `subscriptions[i].id` against `payment.id` on create and grant access on that payment.
+  `cancelAtPeriodEnd` in month 1 cancels on `startTime` uncharged; a line refund of the one-time line
+  leaves the sub scheduled. Several periods: price the line for all of them, move `startTime` out. If the
+  sub must be `ACTIVE` from the first charge, use the `putUserSubscriptionItems` alternative in
+  `subscriptions.md` (Manage).
 
 ## Preview
 
