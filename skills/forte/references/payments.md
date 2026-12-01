@@ -1,7 +1,7 @@
 # Payments
 
 Forte's Payments API charges your end-users through Stripe, with Forte as the orchestration layer
-(it handles webhooks, tax calculation, and chargebacks). Your company becomes the merchant of record
+(it handles webhooks, tax calculation, and chargeback tracking; disputes are answered in the console). Your company becomes the merchant of record
 after completing **Compliance Registration** in the console.
 
 `createPayment` is for one-time purchases. For a plan, use `createSubscription`; for one-time items and a plan in one charge, use `createCheckout`. See `references/checkout.md`.
