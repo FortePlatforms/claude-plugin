@@ -23,8 +23,9 @@ after completing **Compliance Registration** in the console.
 Each has a client-side route (signed-in user pays for themselves) and a server-side route (your
 backend charges a user it authenticated some other way). See `api-surfaces.md` for the full model.
 
-- Client-side: `forte.users.createPaymentPreview` / `forte.users.createPayment`
-- Server-side: `forte.projects.createPaymentPreview` / `forte.projects.createPayment` (both take `userId`)
+- Client-side: `forte.users.usersCreatePaymentPreview` / `forte.users.usersCreatePayment`
+- Server-side: `forte.projects.projectsCreatePaymentPreview` / `forte.projects.projectsCreatePayment` (both take `userId`)
+- The SDK method names carry the surface prefix (Python: `projects_create_payment`). `refundPayment` has no prefix.
 
 ## Preview (read-only, for cart pages)
 
@@ -33,7 +34,7 @@ import { ForteClient } from "@forteplatforms/sdk";
 
 const forte = new ForteClient(); // browser: relies on the session cookie
 
-const preview = await forte.users.createPaymentPreview({
+const preview = await forte.users.usersCreatePaymentPreview({
   projectId,
   createPaymentPreviewRequest: {
     currency: "usd",
@@ -63,7 +64,7 @@ Same payload, optionally with `description`. The `userId` in the URL (server-sid
 user being charged.
 
 ```typescript
-const result = await forte.users.createPayment({
+const result = await forte.users.usersCreatePayment({
   projectId,
   createPaymentRequest: {
     currency: "usd",

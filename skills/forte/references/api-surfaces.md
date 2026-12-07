@@ -22,7 +22,7 @@ import { ForteClient } from "@forteplatforms/sdk";
 // No credentials — relies on the Forte-User-Session-Token cookie
 const forte = new ForteClient();
 
-await forte.users.createPaymentPreview({ projectId, /* ... */ });
+await forte.users.usersCreatePaymentPreview({ projectId, /* ... */ });
 ```
 
 Use it to: sign users in (Google OAuth, OTP, password), read/update the signed-in user's profile,
@@ -77,10 +77,10 @@ project-owner path your backend calls on their behalf.
 
 | Resource | Client-side (`forte.users.*`) | Server-side (`forte.projects.*`) |
 |---|---|---|
-| Payments | `createPayment` | `createPayment` (takes `userId`) |
-| Payment previews | `createPaymentPreview` | `createPaymentPreview` (takes `userId`) |
-| Subscriptions | `createSubscription` | `createSubscription` (takes `userId`) |
-| Checkouts | `createCheckout`, `createCheckoutPreview` | `createCheckout`, `createCheckoutPreview` (take `userId`); `createGuestCheckoutPreview` (no user) |
+| Payments | `usersCreatePayment` | `projectsCreatePayment` (takes `userId`) |
+| Payment previews | `usersCreatePaymentPreview` | `projectsCreatePaymentPreview` (takes `userId`) |
+| Subscriptions | `usersCreateSubscription` | `projectsCreateSubscription` (takes `userId`) |
+| Checkouts | `usersCreateCheckout`, `usersCreateCheckoutPreview` | `projectsCreateCheckout`, `projectsCreateCheckoutPreview` (take `userId`); `createGuestCheckoutPreview` (no user) |
 | Contact methods | self-service add / verify / delete | admin add, override, mark verified without code |
 | Cancelling an unconfirmed payment | `usersDeletePayment` | `projectsDeletePayment` (takes `userId`) |
 | Refunds | — (no client-side route) | `refundPayment` |

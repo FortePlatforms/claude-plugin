@@ -32,11 +32,11 @@ Elements (and saves the card); renewals are **off-session** and automatic.
 
 ## Create + confirm
 
-Client-side (`forte.users.createSubscription`) or server-side with `userId`
-(`forte.projects.createSubscription`).
+Client-side (`forte.users.usersCreateSubscription`) or server-side with `userId`
+(`forte.projects.projectsCreateSubscription`; Python: `projects_create_subscription`).
 
 ```typescript
-const result = await forte.users.createSubscription({
+const result = await forte.users.usersCreateSubscription({
   projectId,
   createSubscriptionRequest: {
     currency: "usd",
@@ -54,7 +54,7 @@ Confirm `stripeClientSecret` with Stripe Elements exactly as for a one-off payme
 `stripeAccount` is required). That single confirmation charges period 1 **and** saves the card. The
 subscription flips `INCOMPLETE` → `ACTIVE` automatically. `createSubscriptionPreview` is the read-only
 quote (returns totals + estimated `nextRenewalAt`); like create, it's on both surfaces
-(`forte.users.createSubscriptionPreview` / `forte.projects.createSubscriptionPreview`).
+(`forte.users.usersCreateSubscriptionPreview` / `forte.projects.projectsCreateSubscriptionPreview`).
 
 ## Manage
 

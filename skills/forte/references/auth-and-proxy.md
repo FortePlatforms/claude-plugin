@@ -120,7 +120,7 @@ plus the password. OTP stays available as a recovery path.
 
 ```typescript
 // Sign up with a password
-await forte.users.register({ projectId, email: "alice@example.com", password: "..." });
+await forte.users.registerUser({ projectId, registerUserRequest: { email: "alice@example.com", password: "..." } });
 
 // Sign in — contactValue is auto-detected as email or phone; must be verified
 const result = await forte.users.passwordLogin({
@@ -129,7 +129,7 @@ const result = await forte.users.passwordLogin({
 });
 
 // Self-service change (revokes the user's other sessions; currentPassword optional for a signed-in user, validated if provided)
-await forte.users.changePassword({ projectId, changePasswordRequest: { currentPassword, newPassword } });
+await forte.users.changeMyPassword({ projectId, changePasswordRequest: { currentPassword, newPassword } });
 
 // Reset: request always returns 204 (anti-enumeration). Two project modes:
 //   "send new password" → Forte sets & sends a generated password
@@ -159,8 +159,8 @@ and WebAuthn). Projects with MFA off behave exactly as before.
   logout and is rejected everywhere else (including the deployed app) with `401 MFA_REQUIRED`. It is not renewable.
   A pending response carries the top-level `userId` but **no `userObject`** — the full user object arrives from
   `verifyMfa` once the second factor is satisfied.
-- Branch on `mfaStatus`. For email/SMS OTP and WebAuthn, call `forte.users.sendMfaChallenge({ type })` then
-  `forte.users.verifyMfa({ type, code | webAuthnAssertion })`; for authenticator-app (TOTP) and backup codes call
+- Branch on `mfaStatus`. For email/SMS OTP and WebAuthn, call `forte.users.sendMfaChallenge({ projectId, mfaChallengeRequest: { type } })` then
+  `forte.users.verifyMfa({ projectId, mfaVerifyRequest: { type, code | webAuthnAssertion } })`; for authenticator-app (TOTP) and backup codes call
   `verifyMfa` directly. On success Forte swaps the pending token for a full session. Browser clients ride the
   `Forte-User-Session-Token` cookie automatically; non-cookie clients (mobile/BFF) read the pending token from the
   login response (`login.sessionToken.sessionToken`) and pass it as the `authorization` argument on each MFA call
@@ -276,7 +276,7 @@ const forte = new ForteClient(); // reads FORTE_API_TOKEN automatically
 
 app.get('/api/me', async (req, res) => {
   const userId = req.headers['x-forte-user-id'] as string;
-  const user = await forte.projects.getProjectUser({
+  const user = await forte.projects.getUser({
     projectId: process.env.FORTE_PROJECT_ID!,
     userId,
   });

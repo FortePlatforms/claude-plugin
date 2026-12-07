@@ -31,10 +31,10 @@ Same compliance and sandbox rules as Payments (`references/payments.md`).
 
 ## Create + confirm
 
-Client-side, `forte.users.createCheckout` (`POST /api/v1/{projectId}/users/me/checkouts`). Server-side with `userId`, `forte.projects.createCheckout` (`POST /api/v1/projects/{projectId}/users/{userId}/checkouts`).
+Client-side, `forte.users.usersCreateCheckout` (`POST /api/v1/{projectId}/users/me/checkouts`). Server-side with `userId`, `forte.projects.projectsCreateCheckout` (`POST /api/v1/projects/{projectId}/users/{userId}/checkouts`).
 
 ```typescript
-const result = await forte.users.createCheckout({
+const result = await forte.users.usersCreateCheckout({
   projectId,
   createCheckoutRequest: {
     currency: "usd",

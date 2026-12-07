@@ -36,13 +36,13 @@ const forte = new ForteClient();
 const userId = req.headers['x-forte-user-id'] as string;
 
 // Hydrate the user profile
-const user = await forte.projects.getProjectUser({
+const user = await forte.projects.getUser({
   projectId: process.env.FORTE_PROJECT_ID!,
   userId,
 });
 
 // List all users in the project
-const users = await forte.projects.listProjectUsers({
+const users = await forte.projects.listUsers({
   projectId: process.env.FORTE_PROJECT_ID!,
 });
 
@@ -58,7 +58,7 @@ await forte.projects.putUserCustomAttributes({
 });
 
 // Merge with existing attributes
-const existing = await forte.projects.getProjectUser({ projectId, userId });
+const existing = await forte.projects.getUser({ projectId, userId });
 await forte.projects.putUserCustomAttributes({
   projectId,
   userId,
@@ -169,7 +169,7 @@ forte = ForteClient()  # reads FORTE_API_TOKEN from environment
 
 # Hydrate the user from the header
 user_id = request.headers.get('X-Forte-User-Id')
-user = forte.projects.get_project_user(
+user = forte.projects.get_user(
     project_id=os.environ['FORTE_PROJECT_ID'],
     user_id=user_id,
 )
