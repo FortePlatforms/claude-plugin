@@ -45,6 +45,10 @@ Then run `/plugins` in Codex, install **Forte**, and start a new session.
 
 ## Cursor
 
+Open **Customize** in the sidebar, search for **Forte**, select **Install**, and choose a project or user scope. The plugin adds Forte's skill and connects the Forte MCP server; your browser opens a Forte sign-in the first time your agent calls a Forte tool.
+
+To commit the skill to your repository for your whole team instead, run this from the repository root:
+
 ```bash
 npx skills@1 add forteplatforms/claude-plugin -a cursor
 ```

@@ -212,6 +212,8 @@ Full usage: [forteplatforms.com/docs/core-concepts/sdks](https://forteplatforms.
 
 These are injected automatically — do not set them manually and do not use `FORTE_` as a prefix for your own variables (it is reserved). On **websites** the `AWS_` prefix is reserved too, but on services `AWS_*` variables are allowed.
 
+Forte does not inject an API URL. The SDKs call `https://api.forteplatforms.com` by default. To point a client at a different address, pass the base URL option (`baseUrl` in TypeScript, `base_url` in Python, the second `ForteClient` constructor argument in Java), or set the optional `FORTE_API_URL` variable outside Forte (local dev, CI).
+
 Set custom env vars at service creation or update time:
 ```bash
 forte services create <projectId> --name <n> --repo <url> --branch <b> \

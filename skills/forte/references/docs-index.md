@@ -31,6 +31,9 @@ Use this to find the right link to give a customer when their question isn't ful
 | Creating actions | `guides/creating-actions` | Registering a scheduled/one-time URL call, testing with invoke-now, viewing invocations (beta) |
 | Local proxy testing | `guides/testing-locally` | `forte proxy` setup, LAN testing on mobile (services only) |
 | Monitoring | `guides/monitoring` | Log viewing and metrics from the Forte dashboard |
+| Forte Metrics (closed alpha) | `metrics` | Custom metrics: types, bulk write API, limits, retention |
+| Migrate from Prometheus | `metrics/prometheus` | Prometheus adapters for Node.js, Python, Java/Micrometer; flush behavior; type mapping; blocking `/metrics` |
+| Querying metrics | `metrics/querying` | Metric Explorer, query API, statistics, periods, MCP tools |
 | Monorepo setup | `guides/monorepo` | Deploying one service out of a monorepo |
 | Pricing | `pricing` | Free tier, limits |
 
